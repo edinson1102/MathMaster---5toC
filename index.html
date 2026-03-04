@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeltaV Cloud - Educación Matemática 🇻🇪</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Estilos de la Portada */
+        .hero-gradient {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-pattern {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 5rem;
+            font-weight: bold;
+            color: white;
+            pointer-events: none;
+        }
+        .var-x { color: #1d4ed8; font-weight: bold; }
+        .var-y { color: #dc2626; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <nav class="bg-yellow-400 text-blue-900 shadow-xl sticky top-0 z-50 border-b-4 border-red-600">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="switchTab('inicio')">
+                <div class="flex flex-col space-y-0.5">
+                    <div class="w-6 h-1 bg-yellow-600 rounded"></div>
+                    <div class="w-6 h-1 bg-blue-800 rounded"></div>
+                    <div class="w-6 h-1 bg-red-600 rounded"></div>
+                </div>
+                <h1 class="text-2xl font-bold tracking-tight uppercase">DeltaV<span class="text-red-600">Cloud</span></h1>
+            </div>
+            <div class="space-x-4 text-sm font-medium">
+                <button onclick="switchTab('temario')" class="hover:text-blue-700 transition font-bold">Temas</button>
+                <button onclick="switchTab('biblioteca')" class="hover:text-blue-700 transition font-bold">Biblioteca</button>
+                <button onclick="switchTab('ocr')" class="bg-blue-800 text-white px-4 py-2 rounded-full font-bold hover:bg-blue-700 transition shadow-md">Solucionador OCR</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="inicio" class="tab-content active hero-gradient text-white py-20 px-4">
+            <div class="hero-pattern top-0 left-10">∫</div>
+            <div class="hero-pattern bottom-0 right-10">∑</div>
+            <div class="container mx-auto text-center relative z-10">
+                <div class="inline-block bg-yellow-400 text-blue-900 px-4 py-1 rounded-full text-xs font-bold mb-6 tracking-widest uppercase">
+                    Plataforma Educativa de 5to Año
+                </div>
+                <h2 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                    Domina las <br><span class="text-yellow-400">Matemáticas</span> con IA
+                </h2>
+                <p class="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto mb-10 font-light">
+                    Bienvenido a <b>DeltaV Cloud</b>. La herramienta integral para estudiantes venezolanos: Solucionador visual, teoría avanzada y práctica interactiva en un solo lugar.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <button onclick="switchTab('temario')" class="bg-white text-blue-800 px-8 py-4 rounded-2xl font-bold shadow-2xl hover:bg-blue-50 transition transform hover:-translate-y-1">
+                        Ver Temario Académico
+                    </button>
+                    <button onclick="switchTab('ocr')" class="bg-red-600 text-white px-8 py-4 rounded-2xl font-bold shadow-2xl hover:bg-red-700 transition transform hover:-translate-y-1">
+                        Probar Solucionador OCR
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="container mx-auto px-4 py-12">
+            
+            <section id="biblioteca" class="tab-content">
+                <header class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-blue-900">Biblioteca de Consulta</h2>
+                    <p class="text-gray-600 italic text-sm">Fórmulas esenciales de 5to año</p>
+                </header>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-3xl shadow border-t-4 border-yellow-400">
+                        <h3 class="font-bold text-blue-800 mb-3 text-center uppercase text-sm tracking-widest">Trigonometría</h3>
+                        <p class="text-sm text-center">$$\sin^2(x) + \cos^2(x) = 1$$</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl shadow border-t-4 border-blue-600">
+                        <h3 class="font-bold text-blue-800 mb-3 text-center uppercase text-sm tracking-widest">Derivadas</h3>
+                        <p class="text-sm text-center">$$f'(x^n) = nx^{n-1}$$</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl shadow border-t-4 border-red-600">
+                        <h3 class="font-bold text-blue-800 mb-3 text-center uppercase text-sm tracking-widest">Logaritmos</h3>
+                        <p class="text-sm text-center">$$\log(a \cdot b) = \log a + \log b$$</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="temario" class="tab-content">
+                <div class="grid lg:grid-cols-4 gap-8">
+                    <div class="lg:col-span-1 space-y-2">
+                        <button onclick="showTopic('funciones')" class="w-full text-left p-4 rounded-xl bg-white shadow hover:bg-yellow-50 border-l-4 border-yellow-400 font-bold transition">1. Funciones Reales</button>
+                        <button onclick="showTopic('sistemas')" class="w-full text-left p-4 rounded-xl bg-white shadow hover:bg-orange-50 border-l-4 border-orange-500 font-bold transition">2. Sistemas Ecuaciones</button>
+                        <button onclick="showTopic('limites')" class="w-full text-left p-4 rounded-xl bg-white shadow hover:bg-blue-50 border-l-4 border-blue-600 font-bold transition">3. Límites</button>
+                        <button onclick="showTopic('derivadas')" class="w-full text-left p-4 rounded-xl bg-white shadow hover:bg-red-50 border-l-4 border-red-600 font-bold transition">4. Derivadas</button>
+                        <button onclick="showTopic('integrales')" class="w-full text-left p-4 rounded-xl bg-white shadow hover:bg-gray-100 border-l-4 border-gray-600 font-bold transition">5. Integrales</button>
+                    </div>
+                    <div id="content-viewer" class="lg:col-span-3 bg-white p-8 rounded-3xl shadow-sm border border-gray-100 min-h-[500px]">
+                        <div id="topic-display"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ocr" class="tab-content max-w-4xl mx-auto">
+                <div class="bg-blue-800 rounded-3xl p-8 text-white shadow-2xl border-t-8 border-red-600">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold mb-2 text-yellow-400 uppercase">Analizador Visual</h2>
+                        <p class="text-blue-100 text-sm italic italic">Enviando problemas a Wolfram|Alpha...</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 text-gray-800 text-center">
+                        <div id="drop-area" class="border-4 border-dashed border-blue-100 rounded-2xl p-10 hover:border-yellow-400 transition cursor-pointer">
+                            <input type="file" id="ocrInput" accept="image/*" class="hidden" onchange="handleOCR(this.files[0])">
+                            <label for="ocrInput" class="cursor-pointer">
+                                <span class="text-5xl">📸</span>
+                                <p class="mt-4 font-bold text-blue-800">Toma una foto al ejercicio</p>
+                            </label>
+                        </div>
+                        <div id="ocr-loading" class="hidden mt-6">
+                            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-2">
+                                <div id="ocr-bar" class="bg-yellow-400 h-2.5 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <p id="ocr-status" class="text-xs font-bold text-blue-700 uppercase tracking-widest">Escaneando...</p>
+                        </div>
+                        <div id="ocr-results" class="hidden mt-8 space-y-6">
+                            <div class="relative">
+                                <div class="p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-500 font-mono text-sm" id="raw-text-box"></div>
+                                <button onclick="copyToClipboard()" class="absolute top-2 right-2 p-1 bg-white rounded shadow hover:text-blue-600">📋</button>
+                            </div>
+                            <a id="wolfram-link" target="_blank" href="#" class="inline-flex items-center px-10 py-4 bg-[#ff7e00] text-white font-bold rounded-2xl hover:bg-[#e67200] transition">
+                                Ver Solución Paso a Paso
+                            </a>
+                            <canvas id="solutionChart" class="mt-6"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // --- BASE DE DATOS ---
+        const mathData = {
+            sistemas: {
+                title: "Sistemas de Ecuaciones",
+                theory: "<p class='math-text'>Encontrar valores comunes para <span class='var-x'>x</span> e <span class='var-y'>y</span>.</p>",
+                example: "$$\\begin{cases} x + y = 5 \\\\ x - y = 1 \\end{cases}$$",
+                logros: ["Uso de Gauss", "Sustitución"],
+                video: "https://www.youtube.com/embed/oqqfV6GfGuo"
+            },
+            funciones: { title: "Funciones", theory: "Relación de variables.", example: "$$f(x) = x^2$$", logros: ["Hallar dominio"], video: "https://www.youtube.com/embed/Ll7xfe3HoZE" },
+            limites: { title: "Límites", theory: "Aproximaciones.", example: "$$\\lim_{x \\to 0} \\frac{1}{x}$$", logros: ["Indeterminaciones"], video: "https://www.youtube.com/embed/o2itax7V_L8" },
+            derivadas: { title: "Derivadas", theory: "Pendiente instantánea.", example: "$$y' = 3x^2$$", logros: ["Cadena"], video: "https://www.youtube.com/embed/uK4-s0ojHFg" },
+            integrales: { title: "Integrales", theory: "Antiderivadas.", example: "$$\\int x dx$$", logros: ["Áreas"], video: "https://www.youtube.com/embed/d7Y9W6uRre0" }
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function showTopic(topicKey) {
+            const data = mathData[topicKey];
+            const display = document.getElementById('topic-display');
+            let logrosHtml = data.logros.map(l => `<li>✅ ${l}</li>`).join('');
+            display.innerHTML = `
+                <h2 class="text-3xl font-bold text-blue-900 mb-6 border-b-4 border-yellow-400 inline-block">${data.title}</h2>
+                <div class="space-y-6">
+                    <div><h3 class="font-bold text-blue-800 text-xs uppercase mb-2">Teoría</h3>${data.theory}</div>
+                    <div class="bg-gray-50 p-4 rounded-xl">${data.example}</div>
+                    <iframe class="w-full aspect-video rounded-2xl shadow-lg" src="${data.video}" frameborder="0" allowfullscreen></iframe>
+                    <div class="bg-blue-50 p-6 rounded-2xl">
+                        <h3 class="font-bold text-blue-800 mb-2">🎯 Logros</h3>
+                        <ul class="text-sm space-y-2 text-blue-900">${logrosHtml}</ul>
+                    </div>
+                </div>`;
+            MathJax.typeset();
+        }
+
+        async function handleOCR(file) {
+            if (!file) return;
+            const bar = document.getElementById('ocr-bar');
+            const loading = document.getElementById('ocr-loading');
+            loading.classList.remove('hidden');
+            document.getElementById('ocr-results').classList.add('hidden');
+
+            const worker = await Tesseract.createWorker({
+                logger: m => {
+                    if(m.status === 'recognizing text') {
+                        bar.style.width = Math.round(m.progress * 100) + "%";
+                        document.getElementById('ocr-status').innerText = `Procesando: ${Math.round(m.progress * 100)}%`;
+                    }
+                }
+            });
+            await worker.loadLanguage('eng');
+            await worker.initialize('eng');
+            const { data: { text } } = await worker.recognize(file);
+            await worker.terminate();
+
+            const cleanText = text.replace(/[^a-zA-Z0-9\+\-\*\/\=\(\)\^ \n,]/g, '').trim();
+            document.getElementById('raw-text-box').innerText = "Detectado: " + cleanText;
+            document.getElementById('wolfram-link').href = `https://es.wolframalpha.com/input/?i=${encodeURIComponent(cleanText.replace(/\n/g, ', '))}`;
+            
+            loading.classList.add('hidden');
+            document.getElementById('ocr-results').classList.remove('hidden');
+            renderChart();
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('raw-text-box').innerText.replace("Detectado: ", "");
+            navigator.clipboard.writeText(text);
+            alert("¡Copiado!");
+        }
+
+        function renderChart() {
+            const ctx = document.getElementById('solutionChart').getContext('2d');
+            new Chart(ctx, { type: 'line', data: { labels: ['-2','-1','0','1','2'], datasets: [{ label: 'Referencia x²', data: [4,1,0,1,4], borderColor: '#1d4ed8' }] } });
+        }
+
+        // Cargar primer tema por defecto
+        showTopic('funciones');
+    </script>
+</body>
+</html>
